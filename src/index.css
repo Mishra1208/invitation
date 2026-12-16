@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Rozha One', 'Rozha', Georgia, serif;
+  --font-body: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
+  --color-blush: #fbe9ec;
+  --color-plum: #6d1140;
+  --color-wall: #f7cf93;
+  --color-sindoor: #9c0f2b;
+  --color-crimson: #c3142f;
+  --color-rani: #d3145a;
+  --color-saffron: #f58a1f;
+  --color-haldi: #ffc21f;
+  --color-mehndi: #0f4a30;
+  --color-peacock: #0c6a70;
+  --color-night: #2b0720;
+  --color-ink: #45091f;
+  --color-malai: #fff4dc;
+  --color-gold: #f2b63c;
+}
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 0; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0; background: var(--color-sindoor); color: var(--color-ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55; overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; text-wrap: balance; }
+.font-script { font-family: var(--font-script); font-weight: 400; line-height: 1.12; }
+.hindi { line-height: 1.35; }
+svg { display: block; }
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* scalloped edge, like the hem of a torana. Colour comes from `color`. */
+.scallop {
+  position: absolute; left: 0; right: 0; bottom: 100%; height: 25px; margin-bottom: -1px; z-index: 5;
+  background: radial-gradient(circle at 50% 100%, currentColor 23.5px, transparent 24.5px) 50% 100% / 48px 25px repeat-x;
+}
+
+/* fine paper grain over the painted scenes */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 35; opacity: .13;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* red damask behind the mandap, lit by the fire */
+.wall { background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='108'%3E%3Cg fill='none' stroke='%23ffb48a' stroke-opacity='.13' stroke-width='1.800'%3E%3Cpath d='M36 8C48 24 48 38 36 50C24 38 24 24 36 8ZM36 18C41 28 41 36 36 42C31 36 31 28 36 18ZM36 50V58M0 62C12 78 12 92 0 104M72 62C60 78 60 92 72 104M0 104V112M72 104V112'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(75% 70% at 50% 74%, #d42a38, #b5132f 52%, #8c0c2a); }
+/* soft satin folds */
+.silk { background:
+  repeating-linear-gradient(94deg, rgb(255 255 255 / .0) 0 34px, rgb(255 255 255 / .5) 58px, rgb(190 120 160 / .13) 92px, rgb(255 255 255 / 0) 128px),
+  linear-gradient(#fdeef0, #f3dcec); }
+
+@media (prefers-reduced-motion: reduce) { .spark { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sway { animation: sway 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+  .flicker { animation: flicker 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  .spark { animation: spark 3.4s linear infinite; }
+  .glow { animation: glow 1.7s ease-in-out infinite alternate; }
+  .twinkle { animation: twinkle 2.6s ease-in-out infinite alternate; }
+}
+@keyframes sway { from { transform: rotate(-2.2deg) } to { transform: rotate(2.2deg) } }
+@keyframes flicker { 0% { transform: scale(1, 1) skewX(0) } 40% { transform: scale(.94, 1.08) skewX(3deg) } 100% { transform: scale(1.04, .93) skewX(-4deg) } }
+@keyframes spark { 0% { transform: translate(0, 0); opacity: 0 } 12% { opacity: 1 } 70% { opacity: .9 } 100% { transform: translate(var(--dx), -320px); opacity: 0 } }
+@keyframes glow { from { opacity: .7 } to { opacity: 1 } }
+@keyframes twinkle { from { opacity: .25 } to { opacity: 1 } }
