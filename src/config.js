@@ -2,13 +2,22 @@
 //  EVERYTHING YOU NEED TO PERSONALISE THE SITE IS IN THIS FILE
 // ─────────────────────────────────────────────────────────────
 
-// "Dulhan" and "Dulha" (bride and groom) are placeholders for the real names.
 export const couple = {
-  bride: 'Dulhan',
-  groom: 'Dulha',
-  brideParents: '', // e.g. 'Daughter of Smt. … & Shri …' (hidden while empty)
-  groomParents: '', // e.g. 'Son of Smt. … & Shri …'
-  city: '',         // e.g. 'Lucknow' (hidden while empty)
+  bride: 'Aditi',
+  groom: 'Ravi',
+  brideParents: ['Shri Virendra Prakash Mishra', 'Smt. Neelam Mishra'],
+  groomParents: '', // e.g. 'Son of Smt. … & Shri …' (hidden while empty)
+  // Shown small on the card. Anyone with the link can read it, so area and city only.
+  home: 'Greater Noida (West), Uttar Pradesh',
+}
+
+// The same card in Hindi.
+export const coupleHindi = {
+  bride: 'अदिति',
+  groom: 'रवि',
+  brideParents: ['श्री वीरेन्द्र प्रकाश मिश्रा', 'श्रीमती नीलम मिश्रा'],
+  groomParents: '',
+  home: 'ग्रेटर नोएडा (वेस्ट), उत्तर प्रदेश',
 }
 
 // start / end → '2027-02-14T18:00' once fixed. Leave '' until then.

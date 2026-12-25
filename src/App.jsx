@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, calm } from './lib/gsap'
 import { couple } from './config'
 import { Sprites } from './art/Flora'
 import { Petals } from './art/Petals'
-import Walk from './sections/Walk'
+import Opening from './sections/Opening'
 import SaveDate from './sections/SaveDate'
 import Celebrations from './sections/Celebrations'
 import Wedding from './sections/Wedding'
@@ -33,7 +33,7 @@ export default function App() {
       <Petals />
       <div className="grain" aria-hidden="true" />
       <main>
-        <Walk />
+        <Opening />
         <SaveDate />
         <Celebrations />
         <Wedding />

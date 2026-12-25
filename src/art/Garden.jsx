@@ -87,18 +87,22 @@ const Pavilion = ({ x, y, s }) => (
   </g>
 )
 
+export const Ganesh = ({ c = '#9c0f2b', tilak = '#e8590c' }) => (
+  <g fill="none" stroke={c} strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.200">
+    <path d="M-9 -23Q0 -28 9 -23M-7 -28.500Q0 -33 7 -28.500M-4 -34Q0 -37 4 -34" /><circle cy="-39" r="1.600" fill={c} strokeWidth="1" />
+    <path d="M-10 -18C-30 -25 -36 -4 -23 3C-17 6 -13 1 -14 -4" /><path d="M10 -18C30 -25 36 -4 23 3C17 6 13 1 14 -4" />
+    <path d="M-10 -18C-13 -8 -9 0 -6 5C-3 13 -5 22 4 24C12 25 14 17 8 15" strokeWidth="4" /><path d="M10 -18C13 -8 10 0 7 6" />
+    <path d="M-5 -10Q-7 -12 -9 -10M5 -10Q7 -12 9 -10" strokeWidth="2.200" /><path d="M0 -19V-13" stroke={tilak} strokeWidth="3.600" />
+    <path d="M-13 8C-26 12 -28 26 -17 31C-6 36 12 36 19 30C28 24 25 12 13 8" /><path d="M-30 33C-16 42 16 42 30 33" />
+  </g>
+)
+
 // Emblem of Lord Ganesha inside a leafy ring.
 export const GaneshSeal = ({ className }) => (
   <svg viewBox="-70 -70 140 140" className={className} role="img" aria-label="Lord Ganesha">
     <g fill="#a8660a">{Array.from({ length: 20 }, (_, i) => <path key={i} transform={`rotate(${i * 18}) translate(0 -52)`} d={i % 2 ? 'M0 2C7 -2 6 -10 0 -16C-6 -10 -7 -2 0 2Z' : 'M0 2C5 0 5 -6 0 -9C-5 -6 -5 0 0 2Z'} />)}</g>
     <circle r="49" fill="none" stroke="#a8660a" strokeWidth="3" /><circle r="44" fill="none" stroke="#a8660a" strokeWidth="1" />
-    <g fill="none" stroke="#9c0f2b" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.200">
-      <path d="M-9 -23Q0 -28 9 -23M-7 -28.500Q0 -33 7 -28.500M-4 -34Q0 -37 4 -34" /><circle cy="-39" r="1.600" fill="#9c0f2b" strokeWidth="1" />
-      <path d="M-10 -18C-30 -25 -36 -4 -23 3C-17 6 -13 1 -14 -4" /><path d="M10 -18C30 -25 36 -4 23 3C17 6 13 1 14 -4" />
-      <path d="M-10 -18C-13 -8 -9 0 -6 5C-3 13 -5 22 4 24C12 25 14 17 8 15" strokeWidth="4" /><path d="M10 -18C13 -8 10 0 7 6" />
-      <path d="M-5 -10Q-7 -12 -9 -10M5 -10Q7 -12 9 -10" strokeWidth="2.200" /><path d="M0 -19V-13" stroke="#e8590c" strokeWidth="3.600" />
-      <path d="M-13 8C-26 12 -28 26 -17 31C-6 36 12 36 19 30C28 24 25 12 13 8" /><path d="M-30 33C-16 42 16 42 30 33" />
-    </g>
+    <Ganesh />
   </svg>
 )
 
@@ -107,12 +111,12 @@ export const Garden = memo(function Garden({ w, h }) {
   if (!w) return null
   const small = w < 700
   const aw = small ? w * 0.9 : Math.min(w * 0.8, h * 1.42), x0 = (w - aw) / 2, x1 = w - x0, cx = w / 2
-  const top = h * (small ? 0.085 : 0.1), spring = top + Math.min(aw * 0.34, h * 0.3)
+  const top = h * (h < 480 ? 0.05 : small ? 0.085 : 0.1), spring = top + Math.min(aw * 0.34, h * (h < 480 ? 0.1 : 0.3))
   const arch = mehrab({ x0, x1, top, spring, bottom: h + 10, lobes: small ? 4 : 6 })
   const u = Math.min(h / 860, w / (small ? 420 : 1150)), rail = h * 0.83, lawn = h * 0.875
   // where a thread meets the arch, close enough to look tied on
   const archY = (t) => top + (spring - top) * Math.pow(Math.abs(t - 0.5) * 2, 2.1)
-  const bells = small ? [[0.13, 22], [0.29, 34], [0.71, 34], [0.87, 22]] : [[0.1, 60], [0.2, 96], [0.3, 70], [0.7, 70], [0.8, 96], [0.9, 60]]
+  const bells = h < 480 ? [] : w > h ? [[0.07, 56], [0.16, 34], [0.3, 26], [0.7, 26], [0.84, 34], [0.93, 56]] : small ? [[0.13, 22], [0.29, 34], [0.71, 34], [0.87, 22]] : [[0.1, 60], [0.2, 96], [0.3, 70], [0.7, 70], [0.8, 96], [0.9, 60]]
   const eh = (small ? 108 : 205) * u, ex = small ? -0.02 * w : x0 + aw * (w < 1000 && h > w ? 0.02 : 0.13)
   const post = 22 * u
   return (
